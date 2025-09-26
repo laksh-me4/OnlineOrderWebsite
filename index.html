@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Château de Saveur — Online Ordering</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+      :root {
+        --gold: #d4af37;
+        --gold-light: #f5d27a;
+        --bg-dark: #0a0a0a;
+        --panel-bg: rgba(18, 18, 18, 0.85);
+        --text-light: #f3e9c8;
+        --muted: #bfa76a;
+        --accent: #c6a843;
+        --card-shadow: rgba(212, 175, 55, 0.4);
+        --transition: 0.3s ease;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0; padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background:
+          linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+          url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat fixed;
+        color: var(--gold-light);
+        height: 100%;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+
+      .wrap {
+        max-width: 1400px;
+        width: 95vw;
+        margin: 28px auto 40px;
+        background: var(--panel-bg);
+        border-radius: 16px;
+        box-shadow: 0 20px 40px var(--card-shadow);
+        overflow: hidden;
+        padding-left: 24px;
+        padding-right: 24px;
+        user-select: none;
+        opacity: 0;
+        transform: translateY(15px);
+        animation: fadeInUp 1s ease forwards;
+      }
+
+      @keyframes fadeInUp {
+        to { opacity: 1; transform: none; }
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        padding: 28px 0 14px;
+        border-bottom: 1px solid var(--gold-light);
+        background: linear-gradient(180deg, rgba(0,0,0,0.2), transparent);
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex: 0 0 270px;
+      }
+
+      .crest {
+        width: 88px; height: 88px;
+        background: linear-gradient(180deg, var(--gold-light), var(--gold));
+        color: var(--bg-dark);
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 36px;
+        border-radius: 14px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 8px 20px var(--card-shadow);
+        border: 3px solid rgba(0,0,0,0.25);
+        user-select: none;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-family: 'Great Vibes', cursive;
+        font-size: 40px;
+        color: var(--gold);
+        text-shadow: 0 0 8px var(--gold-light);
+      }
+
+      .brand p {
+        margin: 4px 0 0;
+        font-family: 'Playfair Display', serif;
+        font-size: 1rem;
+        color: var(--text-light);
+        font-style: italic;
+      }
+
+      /* Filters container */
+      .header-controls {
+        margin-left: auto;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      /* Hide native inputs */
+      input[type=radio],
+      input[type=checkbox] {
+        display: none;
+      }
+
+      /* Styled labels as filter buttons */
+      .pill {
+        padding: 10px 20px;
+        border: 2px solid var(--gold-light);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--gold-light);
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+        text-transform: uppercase;
+        letter-spacing: 1.1px;
+        transition: 
+          background-color var(--transition),
+          color var(--transition),
+          box-shadow var(--transition);
+        white-space: nowrap;
+      }
+
+      input[type=radio]:checked + .pill {
+        background-color: var(--gold);
+        color: var(--bg-dark);
+        box-shadow: 0 0 14px var(--gold);
+      }
+
+      .pill:hover {
+        background-color: var(--gold-light);
+        color: var(--bg-dark);
+        box-shadow: 0 0 10px var(--gold-light);
+      }
+
+      /* Dietary toggle labels */
+      .dietary-label {
+        padding: 6px 14px;
+        border: 2px solid var(--gold-light);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--gold-light);
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+        letter-spacing: 1.1px;
+        transition:
+          background-color var(--transition),
+          color var(--transition),
+          box-shadow var(--transition);
+      }
+      input[type=checkbox]:checked + .dietary-label {
+        background-color: var(--gold);
+        color: var(--bg-dark);
+        box-shadow: 0 0 14px var(--gold);
+      }
+      .dietary-label:hover {
+        background-color: var(--gold-light);
+        color: var(--bg-dark);
+        box-shadow: 0 0 10px var(--gold-light);
+      }
+
+      /* Layout */
+      .content {
+        display: flex;
+        gap: 32px;
+        margin-top: 22px;
+        flex-wrap: wrap;
+      }
+
+      .panel-left {
+        flex: 0 0 280px;
+        min-width: 280px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        border-right: 1.5px solid var(--gold-light);
+        padding-right: 24px;
+      }
+      .panel-left h2, .panel-left h3 {
+        margin-top: 0;
+        margin-bottom: 12px;
+        font-family: 'Playfair Display', serif;
+        color: var(--gold);
+      }
+      .quick-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+      .quick-link-btn {
+        background: var(--gold);
+        color: var(--bg-dark);
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 8px 18px;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.9px;
+        box-shadow: 0 0 9px var(--gold);
+        transition: background-color 0.3s ease;
+      }
+      .quick-link-btn:hover {
+        background-color: var(--gold-light);
+      }
+      .divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+        margin: 24px 0;
+      }
+
+      /* Menu Grid */
+      .menu-grid {
+        flex: 1 1 0;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        grid-auto-rows: 430px; /* fixed height for uniform cards */
+        gap: 26px;
+      }
+
+      /* Menu Card styles */
+      .menu-item {
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, rgba(18,18,18,0.85), rgba(22,22,22,0.95));
+        border-radius: 16px;
+        border: 1.5px solid var(--gold-light);
+        box-shadow: 0 10px 20px var(--card-shadow);
+        overflow: hidden;
+        cursor: default;
+        transition: transform var(--transition), box-shadow var(--transition);
+        height: 100%; /* fill grid row */
+      }
+      .menu-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 36px var(--gold);
+        z-index: 5;
+      }
+      .menu-item img {
+        flex-shrink: 0;
+        height: 180px;
+        width: 100%;
+        object-fit: cover;
+        transition: transform var(--transition);
+      }
+      .menu-item:hover img {
+        transform: scale(1.05);
+      }
+      .card-body {
+        flex: 1 1 auto;
+        padding: 18px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+      .menu-item h3 {
+        margin: 0 0 8px;
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 1.28rem;
+        color: var(--gold);
+        text-shadow: 0 0 8px var(--gold-light);
+        transition: text-shadow var(--transition);
+        min-height: 42px;
+      }
+      .menu-item:hover h3 {
+        text-shadow: 0 0 18px var(--gold-light);
+      }
+      .desc {
+        color: var(--muted);
+        font-size: 0.95rem;
+        min-height: 60px;
+        margin-bottom: 14px;
+        overflow: hidden;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .price {
+        font-weight: 800;
+        font-size: 1.18rem;
+        color: var(--gold-light);
+        text-shadow: 0 0 6px var(--gold);
+      }
+      .labels {
+        display: flex;
+        gap: 8px;
+      }
+      .label {
+        background: var(--gold);
+        padding: 4px 10px;
+        border-radius: 18px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--bg-dark);
+        box-shadow: 0 0 7px var(--gold);
+        user-select: none;
+      }
+      .ingredients {
+        font-size: 0.87rem;
+        font-style: italic;
+        color: var(--muted);
+        margin-top: 6px;
+        user-select: text;
+      }
+
+      /* Add to cart button */
+      .add-to-cart {
+        margin-top: 10px;
+        background: var(--gold);
+        color: var(--bg-dark);
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .add-to-cart:hover {
+        background: var(--gold-light);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+      }
+      .add-to-cart:active {
+        transform: translateY(0);
+      }
+
+      /* Cart styles */
+      .cart-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+      }
+      
+      .cart-icon {
+        position: relative;
+        background: var(--gold);
+        color: var(--bg-dark);
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
+        transition: all 0.3s ease;
+      }
+      
+      .cart-icon:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.7);
+      }
+      
+      .cart-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #e74c3c;
+        color: white;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+      }
+      
+      .cart-sidebar {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 380px;
+        height: 100vh;
+        background: var(--panel-bg);
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+        transition: right 0.4s ease;
+        z-index: 999;
+        padding: 20px;
+        overflow-y: auto;
+        border-left: 2px solid var(--gold);
+      }
+      
+      .cart-sidebar.active {
+        right: 0;
+      }
+      
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--gold-light);
+        padding-bottom: 15px;
+      }
+      
+      .cart-header h3 {
+        margin: 0;
+        color: var(--gold);
+        font-family: 'Playfair Display', serif;
+      }
+      
+      .close-cart {
+        background: none;
+        border: none;
+        color: var(--gold-light);
+        font-size: 24px;
+        cursor: pointer;
+      }
+      
+      .cart-items {
+        margin-bottom: 20px;
+        max-height: 60vh;
+        overflow-y: auto;
+      }
+      
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(191, 167, 106, 0.3);
+      }
+      
+      .cart-item-info {
+        flex: 1;
+      }
+      
+      .cart-item-name {
+        font-weight: 600;
+        color: var(--text-light);
+        margin-bottom: 5px;
+      }
+      
+      .cart-item-price {
+        color: var(--gold);
+        font-size: 0.9rem;
+      }
+      
+      .cart-item-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      .quantity-btn {
+        background: var(--gold);
+        color: var(--bg-dark);
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      
+      .item-quantity {
+        font-weight: 600;
+        min-width: 20px;
+        text-align: center;
+      }
+      
+      .remove-item {
+        background: #e74c3c;
+        color: white;
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      
+      .cart-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin: 20px 0;
+        padding-top: 15px;
+        border-top: 1px solid var(--gold-light);
+      }
+      
+      .checkout-btn {
+        width: 100%;
+        padding: 12px;
+        background: var(--gold);
+        color: var(--bg-dark);
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .checkout-btn:hover {
+        background: var(--gold-light);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+      }
+      
+      .empty-cart {
+        text-align: center;
+        padding: 40px 0;
+        color: var(--muted);
+      }
+      
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 998;
+        display: none;
+      }
+      
+      .overlay.active {
+        display: block;
+      }
+      
+      /* Checkout Page Styles */
+      .checkout-container {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--panel-bg);
+        z-index: 1001;
+        overflow-y: auto;
+        padding: 20px;
+      }
+      
+      .checkout-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--gold-light);
+      }
+      
+      .checkout-header h2 {
+        color: var(--gold);
+        font-family: 'Playfair Display', serif;
+        margin: 0;
+      }
+      
+      .close-checkout {
+        background: none;
+        border: none;
+        color: var(--gold-light);
+        font-size: 24px;
+        cursor: pointer;
+      }
+      
+      .checkout-content {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+      
+      .order-summary {
+        flex: 1;
+        min-width: 300px;
+        background: rgba(22, 22, 22, 0.95);
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid var(--gold-light);
+      }
+      
+      .order-summary h3 {
+        color: var(--gold);
+        font-family: 'Playfair Display', serif;
+        margin-top: 0;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--gold-light);
+        padding-bottom: 10px;
+      }
+      
+      .order-items {
+        margin-bottom: 20px;
+      }
+      
+      .order-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(191, 167, 106, 0.2);
+      }
+      
+      .order-item-name {
+        font-weight: 600;
+      }
+      
+      .order-item-qty {
+        color: var(--muted);
+      }
+      
+      .order-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid var(--gold-light);
+      }
+      
+      .customer-info {
+        flex: 2;
+        min-width: 300px;
+      }
+      
+      .customer-info h3 {
+        color: var(--gold);
+        font-family: 'Playfair Display', serif;
+        margin-top: 0;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--gold-light);
+        padding-bottom: 10px;
+      }
+      
+      .form-group {
+        margin-bottom: 20px;
+      }
+      
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-light);
+      }
+      
+      .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        background: rgba(22, 22, 22, 0.95);
+        border: 1px solid var(--gold-light);
+        border-radius: 8px;
+        color: var(--text-light);
+        font-size: 1rem;
+      }
+      
+      .form-control:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+      }
+      
+      .payment-methods {
+        display: flex;
+        gap: 15px;
+        margin-top: 10px;
+      }
+      
+      .payment-method {
+        flex: 1;
+        text-align: center;
+        padding: 15px;
+        background: rgba(22, 22, 22, 0.95);
+        border: 1px solid var(--gold-light);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .payment-method.active {
+        background: var(--gold);
+        color: var(--bg-dark);
+        border-color: var(--gold);
+      }
+      
+      .payment-method i {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      
+      .place-order-btn {
+        width: 100%;
+        padding: 15px;
+        background: var(--gold);
+        color: var(--bg-dark);
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 30px;
+      }
+      
+      .place-order-btn:hover {
+        background: var(--gold-light);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+      }
+
+      /* Chef badge */
+      .chef-badge {
+        position: fixed;
+        top: 24px;
+        right: 100px;
+        width: 84px; height: 84px;
+        background: radial-gradient(circle at 33% 33%, #fff8d7, var(--gold));
+        box-shadow: 0 12px 34px rgba(212, 175, 55, 0.65);
+        border-radius: 50%;
+        color: var(--bg-dark);
+        font-family: 'Playfair Display', serif;
+        font-weight: 800;
+        font-size: 1.8rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid rgba(0,0,0,0.2);
+        animation: spin 8s linear infinite;
+        user-select: none;
+        z-index: 90;
+      }
+      .chef-badge small {
+        font-size: 0.7rem;
+        color: #4a4a2f;
+        margin-top: 2px;
+        font-weight: 800;
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      /* Filtering logic in CSS */
+
+      /* Hide all menu items initially */
+      .menu-item {
+        display: none;
+      }
+      /* Show all if "all" selected */
+      #filter-all:checked ~ .content .menu-grid .menu-item {
+        display: block;
+      }
+      /* Show starters */
+      #filter-starters:checked ~ .content .menu-grid .starters {
+        display: block;
+      }
+      /* Show mains */
+      #filter-mains:checked ~ .content .menu-grid .mains {
+        display: block;
+      }
+      /* Show sides */
+      #filter-sides:checked ~ .content .menu-grid .sides {
+        display: block;
+      }
+      /* Show desserts */
+      #filter-desserts:checked ~ .content .menu-grid .desserts {
+        display: block;
+      }
+      /* Show drinks */
+      #filter-drinks:checked ~ .content .menu-grid .drinks {
+        display: block;
+      }
+
+      /* Dietary filters */
+
+      /* Vegan toggle */
+      #vegan-toggle:checked ~ .content .menu-grid .menu-item:not(.vegan) {
+        display: none !important;
+      }
+      /* Gluten-free toggle */
+      #gf-toggle:checked ~ .content .menu-grid .menu-item:not(.gf) {
+        display: none !important;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 1080px) {
+        .content {
+          flex-direction: column;
+        }
+        .panel-left {
+          flex: none;
+          border-right: none;
+          border-bottom: 1.5px solid var(--gold-light);
+          margin-bottom: 30px;
+          padding-bottom: 20px;
+          min-width: 100%;
+        }
+        .menu-grid {
+          grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+          grid-auto-rows: 410px;
+        }
+        .cart-sidebar {
+          width: 320px;
+        }
+        .checkout-content {
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 768px) {
+        .cart-sidebar {
+          width: 100%;
+          right: -100%;
+        }
+        .checkout-container {
+          padding: 10px;
+        }
+      }
+      @media (max-width: 450px) {
+        header {
+          flex-direction: column;
+          gap: 12px;
+          align-items: center;
+        }
+        .logo {
+          flex: none;
+          justify-content: center;
+          gap: 14px;
+        }
+        .crest {
+          width: 70px; height: 70px;
+          font-size: 28px;
+        }
+        .cart-container {
+          top: 10px;
+          right: 10px;
+        }
+        .chef-badge {
+          top: 10px;
+          right: 80px;
+          width: 60px;
+          height: 60px;
+          font-size: 1.4rem;
+        }
+        .payment-methods {
+          flex-direction: column;
+        }
+      }
+    </style>
+</head>
+<body>
+
+<div class="wrap" role="application" aria-label="Château de Saveur menu">
+  <!-- Hidden inputs for CSS filtering -->
+  <input type="radio" name="category" id="filter-all" checked />
+  <input type="radio" name="category" id="filter-starters" />
+  <input type="radio" name="category" id="filter-mains" />
+  <input type="radio" name="category" id="filter-sides" />
+  <input type="radio" name="category" id="filter-desserts" />
+  <input type="radio" name="category" id="filter-drinks" />
+  <input type="checkbox" id="vegan-toggle" />
+  <input type="checkbox" id="gf-toggle" />
+
+  <header>
+    <div class="logo" aria-hidden="true">
+      <div class="crest">CdS</div>
+      <div class="brand">
+        <h1>Château de Saveur</h1>
+        <p>Castle of Flavor — Fine & Seasonal Cuisine</p>
+      </div>
+    </div>
+
+    <div class="header-controls" aria-label="Category and dietary filters">
+      <!-- Category filters -->
+      <label for="filter-all" class="pill">All</label>
+      <label for="filter-starters" class="pill">Starters</label>
+      <label for="filter-mains" class="pill">Mains</label>
+      <label for="filter-sides" class="pill">Sides</label>
+      <label for="filter-desserts" class="pill">Desserts</label>
+      <label for="filter-drinks" class="pill">Beverages</label>
+
+      <!-- Dietary filters -->
+      <label for="vegan-toggle" class="dietary-label" style="margin-left: 24px;">Vegan</label>
+      <label for="gf-toggle" class="dietary-label">Gluten-Free</label>
+    </div>
+  </header>
+  
+
+  <div class="content">
+    <aside class="panel-left">
+      <div class="intro">
+        <h2>Welcome</h2>
+        <p>Welcome to Château de Saveur — a seasonal tasting experience with refined plates curated by our Head Chef.</p>
+      </div>
+
+      <div class="quick-links" aria-label="Chef's Recommendations">
+        <h3>Chef's Recommendations</h3>
+        <button class="quick-link-btn" onclick="document.getElementById('filter-mains').checked = true;">Signature Mains</button>
+        <button class="quick-link-btn" onclick="document.getElementById('filter-desserts').checked = true;">Decadent Desserts</button>
+        <button class="quick-link-btn" onclick="document.getElementById('filter-drinks').checked = true;">House Cocktails</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3>Opening Hours</h3>
+      <p>Mon – Sun • 12:00 pm – 11:00 pm</p>
+
+      <div class="divider"></div>
+
+      <h3>Contact</h3>
+      <p>reserve@chateaudesaveur.com</p>
+      <p>+91 9037883723</p>
+    </aside>
+
+    <main class="menu-grid" role="list" tabindex="0" aria-live="polite" aria-label="Restaurant menu items">
+
+      <!-- Starters -->
+      <article class="menu-item starters" role="listitem" tabindex="0" aria-label="Bruschetta al Pomodoro, ₹300">
+        <img src="https://i.pinimg.com/1200x/d8/3d/80/d83d8074cfa8c86d815e6a0641b70bc2.jpg" alt="Bruschetta al Pomodoro" />
+        <div class="card-body">
+          <h3>Bruschetta al Pomodoro</h3>
+          <p class="desc">Grilled bread, vine tomatoes, basil & olive oil.</p>
+          <div class="meta">
+            <span class="price">₹300</span>
+            <div class="labels"></div>
+          </div>
+          <p class="ingredients">Bread • tomatoes • basil • olive oil</p>
+          <button class="add-to-cart" data-id="1" data-name="Bruschetta al Pomodoro" data-price="300">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="menu-item starters" role="listitem" tabindex="0" aria-label="Burrata & Heirloom, ₹450">
+        <img src="https://i.pinimg.com/1200x/62/ee/e9/62eee90dd57b23fdeea47b5dba924bfe.jpg" alt="Burrata & Heirloom" />
+        <div class="card-body">
+          <h3>Burrata & Heirloom</h3>
+          <p class="desc">Creamy burrata with heirloom tomatoes and pesto.</p>
+          <div class="meta">
+            <span class="price">₹450</span>
+            <div class="labels"></div>
+          </div>
+          <p class="ingredients">Burrata • tomatoes • pesto</p>
+          <button class="add-to-cart" data-id="2" data-name="Burrata & Heirloom" data-price="450">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="menu-item starters" role="listitem" tabindex="0" aria-label="Tuna Tartare, ₹530">
+        <img src="https://i.pinimg.com/1200x/c9/2e/bc/c92ebc05a7e2aa39d6a81886c675d9ff.jpg" alt="Tuna Tartare" />
+        <div class="card-body">
+          <h3>Tuna Tartare</h3>
+          <p class="desc">Fresh Ahi tuna with avocado & citrus soy.</p>
+          <div class="meta">
+            <span class="price">₹530</span>
+            <div class="labels"></div>
+          </div>
+          <p class="ingredients">Tuna • avocado • soy • citrus</p>
+          <button class="add-to-cart" data-id="3" data-name="Tuna Tartare" data-price="530">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="menu-item starters" role="listitem" tabindex="0" aria-label="Oysters Rockefeller, ₹600">
+        <img src="https://i.pinimg.com/1200x/cf/78/16/cf7816bcc2251ed9cd9314fafcae57ea.jpg" alt="Oysters Rockefeller" />
+        <div class="card-body">
+          <h3>Oysters Rockefeller</h3>
+          <p class="desc">Baked oysters with herb-parmesan crust.</p>
+          <div class="meta">
+            <span class="price">₹600</span>
+            <div class="labels"></div>
+          </div>
+          <p class="ingredients">Oysters • herbs • parmesan</p>
+          <button class="add-to-cart" data-id="4" data-name="Oysters Rockefeller" data-price="600">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="menu-item starters" role="listitem" tabindex="0" aria-label="Charcuterie Board, ₹670">
+        <img src="https://i.pinimg.com/1200x/3a/34/4d/3a344db8a37b7a247a7c5e646a10a360.jpg" alt="Charcuterie Board" />
+        <div class="card-body">
+          <h3>Charcuterie Board</h3>
+          <p class="desc">Selection of cured meats, cheeses & accoutrements.</p>
+          <div class="meta">
+            <span class="price">₹670</span>
+            <div class="labels"></div>
+          </div>
+          <p class="ingredients">Cured meats • cheeses • pickles</p>
+          <button class="add-to-cart" data-id="5" data-name="Charcuterie Board" data-price="670">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="menu-item starters vegan gf" role="listitem" tabindex="0" aria-label="Heirloom Caprese, ₹410">
+        <img src="https://i.pinimg.com/1200x/fd/4f/a2/fd4fa2dcf53c10d5be34a71dd6786bd0.jpg" alt="Heirloom Caprese" />
+        <div class="card-body">
+          <h3>Heirloom Caprese</h3>
+           <p class="desc">Sliced heirloom tomatoes, fresh mozzarella, basil.</p>
+          <div class="meta">
+            <span class="price">₹410</span>
+            <div class="labels">
+              <span class="label">Vegan</span>
+              <span class="label">GF</span>
+            </div>
+          </div>
+          <p class="ingredients">Tomatoes • mozzarella • basil • balsamic</p>
+          <button class="add-to-cart" data-id="6" data-name="Heirloom Caprese" data-price="410">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <!-- Main Courses -->
+      <article class="menu-item mains" role="listitem" tabindex="0" aria-label="Filet Mignon, ₹1200">
+        <img src="https://i.pinimg.com/1200x/a3/a6/8e/a3a68edb3e0326a6efc2cf3f16d31592.jpg" alt="Filet Mignon" />
+        <div class="card-body">
+          <h3>Filet Mignon</h3>
+          <p class="desc">8oz beef tenderloin with red wine reduction.</p>
+          <div class="meta">
+            <span class="price">₹1200</span>
+            <div class="labels"></div>
+          </div>
+          <p class="ingredients">Beef • red wine • herbs • butter</p>
+          <button class="add-to-cart" data-id="7" data-name="Filet Mignon" data-price="1200">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="menu-item mains" role="listitem" tabindex="0" aria-label="Duck Confit, ₹950">
+        <img src="https://i.pinimg.com/1200x/52/2f/0b/522f0b6ba9062cd7f6a612fcf4c38c4f.jpg" alt="Duck Confit" />
+        <div class="card-body">
+          <h3>Duck Confit</h3>
+          <p class="desc">Slow-cooked duck leg with potato gratin.</p>
+          <div class="meta">
+            <span class="price">₹950</span>
+            <div class="labels"></div>
+          </div>
+          <p class="ingredients">Duck • potatoes • herbs • garlic</p>
+          <button class="add-to-cart" data-id="8" data-name="Duck Confit" data-price="950">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="menu-item mains vegan" role="listitem" tabindex="0" aria-label="Wild Mushroom Risotto, ₹680">
+        <img src="https://i.pinimg.com/1200x/bf/0f/d6/bf0fd65c3a63bad5047e4c568dec5463.jpg" alt="Wild Mushroom Risotto" />
+        <div class="card-body">
+          <h3>Wild Mushroom Risotto</h3>
+          <p class="desc">Creamy arborio rice with seasonal mushrooms.</p>
+          <div class="meta">
+            <span class="price">₹680</span>
+            <div class="labels">
+              <span class="label">Vegan</span>
+            </div>
+          </div>
+          <p class="ingredients">Arborio rice • mushrooms • vegetable</p>
+          <button class="add-to-cart" data-id="9" data-name="Wild Mushroom Risotto" data-price="680">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="menu-item mains" role="listitem" tabindex="0" aria-label="Salmon en Papillote, ₹890">
+        <img src="https://i.pinimg.com/736x/50/fc/d8/50fcd82a21878a2a7f2c5d7b891a7116.jpg" alt="Salmon en Papillote" />
+        <div class="card-body">
+          <h3>Salmon en Papillote</h3>
+          <p class="desc">Atlantic salmon baked with herbs & lemon.</p>
+          <div class="meta">
+            <span class="price">₹890</span>
+            <div class="labels"></div>
+          </div>
+          <p class="ingredients">Salmon • herbs • lemon • white wine</p>
+          <button class="add-to-cart" data-id="10" data-name="Salmon en Papillote" data-price="890">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <!-- Sides -->
+      <article class="menu-item sides vegan gf" role="listitem" tabindex="0" aria-label="Truffle Fries, ₹320">
+        <img src="https://i.pinimg.com/736x/c5/68/db/c568db63aa7a46660c951c8f72be7957.jpg" alt="Truffle Fries" />
+        <div class="card-body">
+          <h3>Truffle Fries</h3>
+          <p class="desc">Crispy fries with truffle oil & parmesan.</p>
+          <div class="meta">
+            <span class="price">₹320</span>
+            <div class="labels">
+              <span class="label">Vegan</span>
+              <span class="label">GF</span>
+            </div>
+          </div>
+          <p class="ingredients">Potatoes • truffle oil • parmesan</p>
+          <button class="add-to-cart" data-id="11" data-name="Truffle Fries" data-price="320">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="menu-item sides vegan" role="listitem" tabindex="0" aria-label="Roasted Vegetables, ₹280">
+        <img src="https://i.pinimg.com/736x/0c/24/34/0c243405043bf6941475dffcb6deb569.jpg" alt="Roasted Vegetables" />
+        <div class="card-body">
+          <h3>Roasted Vegetables</h3>
+          <p class="desc">Seasonal vegetables with herbs & olive oil.</p>
+          <div class="meta">
+            <span class="price">₹280</span>
+            <div class="labels">
+              <span class="label">Vegan</span>
+            </div>
+          </div>
+          <p class="ingredients">Seasonal vegetables • herbs • olive oil</p>
+          <button class="add-to-cart" data-id="12" data-name="Roasted Vegetables" data-price="280">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <!-- Desserts -->
+      <article class="menu-item desserts" role="listitem" tabindex="0" aria-label="Chocolate Soufflé, ₹450">
+        <img src="https://i.pinimg.com/1200x/f9/cc/99/f9cc99c3707734e5704180050471fc82.jpg" alt="Chocolate Soufflé" />
+        <div class="card-body">
+          <h3>Chocolate Soufflé</h3>
+          <p class="desc">Warm chocolate soufflé with vanilla ice cream.</p>
+          <div class="meta">
+            <span class="price">₹450</span>
+            <div class="labels"></div>
+          </div>
+          <p class="ingredients">Chocolate • eggs • sugar • vanilla</p>
+          <button class="add-to-cart" data-id="13" data-name="Chocolate Soufflé" data-price="450">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="menu-item desserts vegan" role="listitem" tabindex="0" aria-label="Berry Pavlova, ₹380">
+        <img src="https://i.pinimg.com/736x/cc/3c/be/cc3cbeadb139d95350322b1bd0212293.jpg" alt="Berry Pavlova" />
+        <div class="card-body">
+          <h3>Berry Pavlova</h3>
+          <p class="desc">Meringue with fresh berries & coconut cream.</p>
+          <div class="meta">
+            <span class="price">₹380</span>
+            <div class="labels">
+              <span class="label">Vegan</span>
+            </div>
+          </div>
+          <p class="ingredients">Meringue • berries • coconut cream</p>
+          <button class="add-to-cart" data-id="14" data-name="Berry Pavlova" data-price="380">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <!-- Beverages -->
+      <article class="menu-item drinks" role="listitem" tabindex="0" aria-label="Signature Martini, ₹550">
+        <img src="https://i.pinimg.com/1200x/e8/07/a4/e807a49e2e26fbdd15fdb50ab1584a98.jpg" alt="Signature Martini" />
+        <div class="card-body">
+          <h3>Signature Martini</h3>
+          <p class="desc">Gin or vodka with a twist of lemon.</p>
+          <div class="meta">
+            <span class="price">₹550</span>
+            <div class="labels"></div>
+          </div>
+          <p class="ingredients">Gin/Vodka • vermouth • lemon</p>
+          <button class="add-to-cart" data-id="15" data-name="Signature Martini" data-price="550">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="menu-item drinks vegan gf" role="listitem" tabindex="0" aria-label="House Wine, ₹420">
+        <img src="https://i.pinimg.com/736x/e4/e9/e7/e4e9e7cd4d91e0defae7c45050b0a124.jpg" alt="House Wine" />
+        <div class="card-body">
+          <h3>House Wine</h3>
+          <p class="desc">Selection of red, white, or rosé by the glass.</p>
+          <div class="meta">
+            <span class="price">₹420</span>
+            <div class="labels">
+              <span class="label">Vegan</span>
+              <span class="label">GF</span>
+            </div>
+          </div>
+          <p class="ingredients">Wine selection</p>
+          <button class="add-to-cart" data-id="16" data-name="House Wine" data-price="420">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </article>
+
+    </main>
+  </div>
+</div>
+
+<!-- Chef Badge -->
+<div class="chef-badge" aria-hidden="true">
+  <span>CdS</span>
+  <small>CHEF</small>
+</div>
+
+<!-- Cart System -->
+<div class="cart-container">
+  <div class="cart-icon" id="cartIcon">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-count" id="cartCount">0</span>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Order</h3>
+    <button class="close-cart" id="closeCart">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <!-- Cart items will be dynamically inserted here -->
+  </div>
+  <div class="cart-total">
+    <span>Total:</span>
+    <span id="cartTotal">₹0</span>
+  </div>
+  <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+</div>
+
+<!-- Checkout Page -->
+<div class="checkout-container" id="checkoutContainer">
+  <div class="checkout-header">
+    <h2>Checkout</h2>
+    <button class="close-checkout" id="closeCheckout">&times;</button>
+  </div>
+  <div class="checkout-content">
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div class="order-items" id="checkoutItems">
+        <!-- Order items will be dynamically inserted here -->
+      </div>
+      <div class="order-total">
+        <span>Total:</span>
+        <span id="checkoutTotal">₹0</span>
+      </div>
+    </div>
+    <div class="customer-info">
+      <h3>Customer Information</h3>
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label for="customerName">Full Name</label>
+          <input type="text" id="customerName" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="customerEmail">Email</label>
+          <input type="email" id="customerEmail" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">Phone</label>
+          <input type="tel" id="customerPhone" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="customerAddress">Delivery Address</label>
+          <textarea id="customerAddress" class="form-control" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <div class="payment-methods">
+            <div class="payment-method active" data-method="card">
+              <i class="fas fa-credit-card"></i>
+              <div>Credit Card</div>
+            </div>
+            <div class="payment-method" data-method="cash">
+              <i class="fas fa-money-bill-wave"></i>
+              <div>Cash</div>
+            </div>
+            <div class="payment-method" data-method="upi">
+              <i class="fas fa-mobile-alt"></i>
+              <div>UPI</div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="place-order-btn">Place Order</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Cart functionality
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let selectedPaymentMethod = 'card';
+
+  // DOM Elements
+  const cartIcon = document.getElementById('cartIcon');
+  const cartCount = document.getElementById('cartCount');
+  const cartSidebar = document.getElementById('cartSidebar');
+  const closeCart = document.getElementById('closeCart');
+  const cartItems = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+  const overlay = document.getElementById('overlay');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  const checkoutContainer = document.getElementById('checkoutContainer');
+  const closeCheckout = document.getElementById('closeCheckout');
+  const checkoutItems = document.getElementById('checkoutItems');
+  const checkoutTotal = document.getElementById('checkoutTotal');
+  const checkoutForm = document.getElementById('checkoutForm');
+  const paymentMethods = document.querySelectorAll('.payment-method');
+
+  // Initialize
+  updateCartCount();
+  renderCartItems();
+
+  // Event Listeners
+  cartIcon.addEventListener('click', toggleCart);
+  closeCart.addEventListener('click', closeCartSidebar);
+  overlay.addEventListener('click', closeCartSidebar);
+  checkoutBtn.addEventListener('click', openCheckout);
+  closeCheckout.addEventListener('click', closeCheckoutPage);
+
+  // Payment method selection
+  paymentMethods.forEach(method => {
+    method.addEventListener('click', () => {
+      paymentMethods.forEach(m => m.classList.remove('active'));
+      method.classList.add('active');
+      selectedPaymentMethod = method.dataset.method;
+    });
+  });
+
+  // Add to cart buttons
+  document.querySelectorAll('.add-to-cart').forEach(button => {
+    button.addEventListener('click', (e) => {
+      const item = {
+        id: e.target.dataset.id,
+        name: e.target.dataset.name,
+        price: parseInt(e.target.dataset.price),
+        quantity: 1
+      };
+      addToCart(item);
+    });
+  });
+
+  // Form submission
+  checkoutForm.addEventListener('submit', placeOrder);
+
+  // Functions
+  function addToCart(item) {
+    const existingItem = cart.find(cartItem => cartItem.id === item.id);
+    
+    if (existingItem) {
+      existingItem.quantity++;
+    } else {
+      cart.push(item);
+    }
+    
+    updateCart();
+    showAddToCartAnimation(item.name);
+  }
+
+  function updateCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    renderCartItems();
+  }
+
+  function updateCartCount() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = totalItems;
+  }
+
+  function renderCartItems() {
+    if (cart.length === 0) {
+      cartItems.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+      cartTotal.textContent = '₹0';
+      checkoutBtn.disabled = true;
+      return;
+    }
+
+    checkoutBtn.disabled = false;
+    cartItems.innerHTML = '';
+    let total = 0;
+
+    cart.forEach(item => {
+      total += item.price * item.quantity;
+      
+      const cartItemElement = document.createElement('div');
+      cartItemElement.className = 'cart-item';
+      cartItemElement.innerHTML = `
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">₹${item.price}</div>
+        </div>
+        <div class="cart-item-controls">
+          <button class="quantity-btn minus" data-id="${item.id}">-</button>
+          <span class="item-quantity">${item.quantity}</span>
+          <button class="quantity-btn plus" data-id="${item.id}">+</button>
+          <button class="remove-item" data-id="${item.id}">&times;</button>
+        </div>
+      `;
+      cartItems.appendChild(cartItemElement);
+    });
+
+    cartTotal.textContent = `₹${total}`;
+
+    // Add event listeners to quantity buttons
+    document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = e.target.dataset.id;
+        updateQuantity(id, -1);
+      });
+    });
+
+    document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = e.target.dataset.id;
+        updateQuantity(id, 1);
+      });
+    });
+
+    document.querySelectorAll('.remove-item').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = e.target.dataset.id;
+        removeFromCart(id);
+      });
+    });
+  }
+
+  function updateQuantity(id, change) {
+    const item = cart.find(item => item.id === id);
+    if (item) {
+      item.quantity += change;
+      if (item.quantity <= 0) {
+        removeFromCart(id);
+      } else {
+        updateCart();
+      }
+    }
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    updateCart();
+  }
+
+  function toggleCart() {
+    cartSidebar.classList.toggle('active');
+    overlay.classList.toggle('active');
+  }
+
+  function closeCartSidebar() {
+    cartSidebar.classList.remove('active');
+    overlay.classList.remove('active');
+  }
+
+  function openCheckout() {
+    closeCartSidebar();
+    renderCheckoutItems();
+    checkoutContainer.style.display = 'block';
+    setTimeout(() => {
+      checkoutContainer.style.opacity = '1';
+    }, 10);
+  }
+
+  function closeCheckoutPage() {
+    checkoutContainer.style.opacity = '0';
+    setTimeout(() => {
+      checkoutContainer.style.display = 'none';
+    }, 300);
+  }
+
+  function renderCheckoutItems() {
+    checkoutItems.innerHTML = '';
+    let total = 0;
+
+    cart.forEach(item => {
+      total += item.price * item.quantity;
+      
+      const orderItem = document.createElement('div');
+      orderItem.className = 'order-item';
+      orderItem.innerHTML = `
+        <div class="order-item-name">${item.name}</div>
+        <div class="order-item-qty">${item.quantity} × ₹${item.price}</div>
+        <div>₹${item.price * item.quantity}</div>
+      `;
+      checkoutItems.appendChild(orderItem);
+    });
+
+    checkoutTotal.textContent = `₹${total}`;
+  }
+
+  function placeOrder(e) {
+    e.preventDefault();
+    
+    const order = {
+      customer: {
+        name: document.getElementById('customerName').value,
+        email: document.getElementById('customerEmail').value,
+        phone: document.getElementById('customerPhone').value,
+        address: document.getElementById('customerAddress').value
+      },
+      items: [...cart],
+      paymentMethod: selectedPaymentMethod,
+      total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+      date: new Date().toISOString()
+    };
+
+    // In a real application, you would send this to your backend
+    console.log('Order placed:', order);
+    
+    // Show success message
+    alert(`Order placed successfully! Total: ₹${order.total}\nThank you for your order!`);
+    
+    // Clear cart and close checkout
+    cart = [];
+    updateCart();
+    closeCheckoutPage();
+    checkoutForm.reset();
+  }
+
+  function showAddToCartAnimation(itemName) {
+    // Create a temporary notification
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--bg-dark);
+      padding: 10px 20px;
+      border-radius: 5px;
+      z-index: 10000;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    `;
+    notification.textContent = `✓ Added ${itemName} to cart`;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+      notification.remove();
+    }, 2000);
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeCartSidebar();
+      closeCheckoutPage();
+    }
+  });
+</script>
+
+</body>
+</html>
